@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-The Seventh Sin is a point-and-click psychological horror escape game inspired by the seven deadly sins. Each room represents a different sin, which the player must overcome by practising its opposing virtue.
+The Weight of Sin is a point-and-click psychological horror escape game inspired by the seven deadly sins. Each room represents a different sin, which the player must overcome by practising its opposing virtue.
 
 The game is developed using Java and JavaFX, featuring interactive environments, puzzle-solving mechanics and visual storytelling.
 
