@@ -10,14 +10,14 @@ The game is developed using Java and JavaFX, featuring interactive environments,
 
 - **Sin:** Greed (Avaritia)
 - **Virtue:** Generosity (Caritas)
-- **Location:** A mysterious, abandoned chamber
+- **Location:** A richly gilded church and the small priest's room next to it
 - **Objective:** Collect seven golden coins and donate them to escape.
-- **Number of rooms:** 1
+- **Number of views:** 3 (temple, temple close-up, priest's room)
 - **Number of puzzles:** 7
 
 ## Gameplay
 
-The player can explore the room from four different perspectives by navigating between its walls.
+The player moves between three views. Clicking the altar or the door enters a view, and a small back arrow (usually at the bottom middle) returns.
 
 Clicking on interactive objects opens a detailed view, allowing the player to examine objects, discover clues and solve puzzles.
 
@@ -25,14 +25,17 @@ Each completed puzzle grants access to a physically hidden golden coin. The play
 
 The puzzles can be completed in any order.
 
-## Room Layout
+## Views
 
-| Wall | Objects |
-|------|---------|
-| North | Altar, nine candles, donation box, exit door |
-| East | Shattered portrait, antique mirror, jewellery box |
-| South | Bookshelf, skull, decorative objects |
-| West | Wooden desk, golden scales, suspended birdcage |
+| View | How to get there | Puzzles and objects |
+|------|------------------|---------------------|
+| Temple | Starting view | Altar (leads to the close-up) |
+| Temple close-up | Click the altar | Scales, skull, mirror and jewellery box, candles, donation box, door to the priest's room |
+| Priest's room | Click the door in the close-up | Painting, bookshelf, birdcage, desk |
+
+## Inventory
+
+The player can carry golden coins and the skull's missing teeth.
 
 ## Puzzles
 
@@ -52,7 +55,7 @@ The frame tilts forward, causing a golden coin to fall from behind the painting 
 
 ### 2. The Golden Scales
 
-An antique golden scale sits on a wooden desk alongside several weighted objects.
+An antique golden scale sits on the altar alongside several weighted objects.
 
 **Mechanics:**
 - Each object has a different weight.
@@ -112,7 +115,7 @@ Opening the book reveals a hollow compartment containing a golden coin.
 
 ### 6. The Locked Cage
 
-An ornate birdcage hangs from the ceiling with a golden coin visibly trapped inside.
+An ornate birdcage holds a golden coin, visibly trapped inside.
 
 **Mechanics:**
 - The cage is secured by a mechanical lock containing several movable pins.
@@ -142,9 +145,13 @@ The central candleholder sinks into the altar, activating a hidden mechanism tha
 
 ## Final Objective — The Offering
 
-Once all seven golden coins have been collected, the player must return to the donation box located near the exit.
+Once all seven golden coins have been collected, the player must return to the donation box in the temple.
 
-An inscription above the donation box reads:
+The donation box carries a Latin inscription (John 12:5):
+
+> Quare hoc unguentum non veniit trecentis denariis, et datum est egenis?
+
+The offering is accompanied by this verse:
 
 > Seven treasures bind thy soul.  
 > Seven offerings make thee whole.  
@@ -163,7 +170,9 @@ The player defeats Greed by demonstrating Generosity.
 ## Core Features
 
 - Point-and-click gameplay
-- Four-directional room exploration
+- Exploration across three views
+- Save and load (JSON)
+- Settings with Hungarian and English language
 - Interactive environmental objects
 - Seven unique puzzles
 - Inventory management
@@ -191,6 +200,22 @@ The player defeats Greed by demonstrating Generosity.
 - **Build Tool:** Maven
 - **Architecture:** MVC (Model-View-Controller)
 - **IDE:** IntelliJ IDEA
+
+## Project Structure
+
+```
+hu.szamalk
+├─ app/          Program
+├─ controller/   Controller
+├─ model/        GameModel, Inventory, Location, DonationBox, Texts
+│  ├─ interfaces/  Clickable, Usable
+│  ├─ item/        Item, Coin, Tooth
+│  ├─ puzzle/      Puzzle, SwapPuzzle and the seven puzzles
+│  └─ save/        SaveManager, SaveData
+└─ view/         GuiView, RoomPanel, InventoryPanel
+   ├─ modal/       Modal, SettingsModal
+   └─ puzzle/      one view per puzzle
+```
 
 ## Future Expansion
 

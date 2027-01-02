@@ -1,4 +1,6 @@
 package hu.szamalk.view;
 
-public class InventoryPanel {
+import javafx.scene.layout.HBox;
+
+public class InventoryPanel extends HBox {
 }
