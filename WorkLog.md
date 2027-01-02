@@ -37,20 +37,16 @@ The Maven setup: Java 21, UTF-8 sources, and these libraries and plugin.
 
 | File | Declared as | Planned role |
 |---|---|---|
-| `model/Inventory` | class | Coins and teeth the player holds |
 | `model/Texts` | class | Hungarian and English texts |
 | `model/DonationBox` | implements `Clickable`, `Usable` | Takes the coins |
 | `model/interfaces/Clickable` | interface | Something that can be clicked |
 | `model/interfaces/Usable` | interface | Something an item can be used on |
-| `model/item/Item` | abstract class | Common base of inventory items |
-| `model/item/Coin`, `Tooth` | extend `Item` | The two item types |
 | `model/puzzle/Puzzle` | abstract, implements `Clickable` | Common base of puzzles |
 | `model/puzzle/SwapPuzzle` | abstract, extends `Puzzle` | Common base of tile-swapping puzzles |
 | `model/puzzle/PaintingPuzzle`, `BookshelfPuzzle` | extend `SwapPuzzle` | Swap puzzles |
 | `model/puzzle/ScalesPuzzle`, `MirrorPuzzle`, `BirdcagePuzzle`, `CandlePuzzle` | extend `Puzzle` | Individual puzzles |
 | `model/puzzle/SkullPuzzle` | extends `Puzzle`, implements `Usable` | Teeth are used on the skull |
 | `model/save/SaveManager`, `SaveData` | class | Saving to and loading from JSON |
-| `view/InventoryPanel` | extends `HBox` | Shows the inventory |
 | `view/modal/SettingsModal` | extends `Modal` | Language settings |
 
 ---
@@ -240,6 +236,67 @@ Makes the button open the modal.
 
 **`closesOnOutsideClick(Modal modal)`** (private)
 Closes the modal when the click lands on the dark layer itself.
+
+---
+
+## Inventory
+
+Seven square slots below each other, in a column right of the picture. The column stays visible while a modal is open. A click on a coin removes it from the picture and puts it in the inventory. All items of one kind share one slot, and from 2 pieces the number is written in the corner of the slot.
+
+Placeholder coins (red circles) are in three modals:
+
+| View | Modal |
+|---|---|
+| Temple | `MirrorPuzzleView` |
+| Altar close-up | `ScalesPuzzleView` |
+| Priest room | `BirdcagePuzzleView` |
+
+### `model/item/Item`, `Coin`, `Tooth`
+
+`Item` is the abstract base with one abstract method, `getName()`. `Coin` returns `"coin"`, `Tooth` returns `"tooth"`.
+
+### `model/Inventory`
+
+Holds how many there are of each item. It is a `LinkedHashMap` from item name to count, so the slots follow the order of pickup.
+
+| Method | What it does |
+|---|---|
+| `add(Item item)` | Raises the count of that item by one |
+| `getStacks()` | Returns the names and counts |
+
+`GameModel` creates the one `Inventory` and returns it with `getInventory()`.
+
+### `view/InventoryPanel`
+
+The column of slots. It extends `Pane`.
+
+**`InventoryPanel()`**
+Creates the 7 empty slots.
+
+**`showItem(int index, String name, int count)`**
+Draws a circle in the given slot (red for a coin, ivory otherwise) and the count if it is 2 or more.
+
+**`layoutChildren()`**
+Places the slots below each other, centred. A slot is at most 64 px and gets smaller in a low window.
+
+### Coins in the modals
+
+**`addCoin(double x, double y)`** (protected, `PictureModal`)
+Adds a hotspot that is drawn as a round red coin. `x` and `y` are percentages of the picture; the width is 9% of the picture width.
+
+Each of the three modals has `getBtnCoin()` to give the controller its coin.
+
+### Additions to `view/GuiView`
+
+A `BorderPane` holds the inventory on the right and the views in the middle. The starting width is 1196. `getInventoryPanel()` returns the panel.
+
+### Additions to `controller/Controller`
+
+**`collectsCoin(Button coin)`** (private)
+On click: hides the coin, adds a `Coin` to the inventory and calls `refreshInventory()`.
+
+**`refreshInventory()`** (private)
+Shows every stack of the model in the next slot.
 
 ---
 

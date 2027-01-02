@@ -10,6 +10,7 @@ import javafx.scene.layout.StackPane;
 public abstract class PictureModal extends Modal {
     private static final double BORDER = 6;
     private static final double MAX_SIZE = 0.85;
+    private static final double COIN_SIZE = 9; // percent of the picture width
 
     private final RoomPanel picture;
     private final StackPane frame;
@@ -25,6 +26,16 @@ public abstract class PictureModal extends Modal {
     // percent of the picture, the same way as on a RoomPanel
     protected Button addHotspot(double x, double y, double width, double height) {
         return picture.addHotspot(x, y, width, height);
+    }
+
+    // a placeholder coin: a round red hotspot, x and y in percent of the picture
+    protected Button addCoin(double x, double y) {
+        Image image = picture.getImage();
+        double height = COIN_SIZE * image.getWidth() / image.getHeight();
+        Button coin = picture.addHotspot(x, y, COIN_SIZE, height);
+        coin.setStyle("-fx-background-color: #b3141c; -fx-background-radius: 1000;"
+                + "-fx-border-color: #5c070c; -fx-border-width: 3; -fx-border-radius: 1000;");
+        return coin;
     }
 
     @Override

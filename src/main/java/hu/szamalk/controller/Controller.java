@@ -1,8 +1,10 @@
 package hu.szamalk.controller;
 
 import hu.szamalk.model.GameModel;
+import hu.szamalk.model.item.Coin;
 import hu.szamalk.view.GuiView;
 import hu.szamalk.view.modal.Modal;
+import java.util.Map;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
@@ -47,6 +49,10 @@ public class Controller {
         opensModal(guiView.getBtnCandle(), guiView.getCandleView());
         opensModal(guiView.getCandleView().getBtnDonationBox(), guiView.getDonationBoxView());
 
+        collectsCoin(guiView.getMirrorView().getBtnCoin());
+        collectsCoin(guiView.getScalesView().getBtnCoin());
+        collectsCoin(guiView.getBirdcageView().getBtnCoin());
+
         for (Modal modal : guiView.getModals()) {
             closesOnOutsideClick(modal);
         }
@@ -61,6 +67,17 @@ public class Controller {
         });
     }
 
+    private void collectsCoin(Button coin) {
+        coin.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                coin.setVisible(false);
+                gameModel.getInventory().add(new Coin());
+                refreshInventory();
+            }
+        });
+    }
+
     private void closesOnOutsideClick(Modal modal) {
         modal.setOnMouseClicked(new EventHandler<MouseEvent>() {
             @Override
@@ -71,6 +88,14 @@ public class Controller {
                 }
             }
         });
+    }
+
+    private void refreshInventory() {
+        int slot = 0;
+        for (Map.Entry<String, Integer> stack : gameModel.getInventory().getStacks().entrySet()) {
+            guiView.getInventoryPanel().showItem(slot, stack.getKey(), stack.getValue());
+            slot++;
+        }
     }
 
     private void refreshView() {

@@ -15,11 +15,13 @@ import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class GuiView extends Stage {
     private final StackPane root = new StackPane();
+    private final InventoryPanel inventoryPanel = new InventoryPanel();
 
     private final RoomPanel templePanel = new RoomPanel("scenes/Temple.png");
     private final RoomPanel altarPanel = new RoomPanel("scenes/CloserTemple.png");
@@ -58,7 +60,9 @@ public class GuiView extends Stage {
 
         setTitle("The Weight of Sin");
         root.setStyle("-fx-background-color: black;");
-        setScene(new Scene(root, 1120, 630));
+        BorderPane window = new BorderPane(root);
+        window.setRight(inventoryPanel);
+        setScene(new Scene(window, 1196, 630));
         setMinWidth(640);
         setMinHeight(400);
         show();
@@ -86,6 +90,10 @@ public class GuiView extends Stage {
 
     public List<Modal> getModals() {
         return List.of(paintingView, bookshelfView, birdcageView, scalesView, skullView, mirrorView, candleView, donationBoxView);
+    }
+
+    public InventoryPanel getInventoryPanel() {
+        return inventoryPanel;
     }
 
     public Button getBtnAltar() {
