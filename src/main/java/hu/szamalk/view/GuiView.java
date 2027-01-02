@@ -25,8 +25,8 @@ public class GuiView extends Stage {
     private final RoomPanel altarPanel = new RoomPanel("scenes/CloserTemple.png");
     private final RoomPanel priestRoomPanel = new RoomPanel("scenes/PriestRoom.png");
 
-    private final Button btnAltar = templePanel.addHotspot(25, 45, 42, 24.8);
-    private final Button btnDoor = altarPanel.addHotspot(13.4, 49.4, 8.8, 26.3);
+    private final Button btnAltar = templePanel.addHotspot(32.5, 51.2, 35.2, 26.5);
+    private final Button btnDoor = altarPanel.addHotspot(13.9, 49.6, 8.8, 29.6);
     private final Button btnBack = new Button("▼");
 
     private final PaintingPuzzleView paintingView = new PaintingPuzzleView();
@@ -38,13 +38,13 @@ public class GuiView extends Stage {
     private final CandlePuzzleView candleView = new CandlePuzzleView();
     private final DonationBoxModal donationBoxView = new DonationBoxModal();
 
-    private final Button btnPainting = priestRoomPanel.addHotspot(9.3, 25.8, 18.3, 40);
-    private final Button btnBookshelf = priestRoomPanel.addHotspot(32, 13.3, 22.6, 60.6);
-    private final Button btnBirdcage = priestRoomPanel.addHotspot(40, 79.8, 12.8, 19.6);
-    private final Button btnScales = altarPanel.addHotspot(40.9, 46.1, 10, 18);
-    private final Button btnSkull = altarPanel.addHotspot(52.6, 48.9, 5.5, 14);
-    private final Button btnMirror = templePanel.addHotspot(81.6, 66.7, 18.4, 31);
-    private final Button btnCandle = altarPanel.addHotspot(66.5, 48, 8.5, 26.5);
+    private final Button btnPainting = priestRoomPanel.addHotspot(26.9, 23, 11.6, 24.8);
+    private final Button btnBookshelf = priestRoomPanel.addHotspot(42.3, 13, 21.8, 53.1);
+    private final Button btnBirdcage = priestRoomPanel.addHotspot(48.9, 70.6, 10.1, 18.1);
+    private final Button btnScales = altarPanel.addHotspot(43, 54.5, 6.3, 9.9);
+    private final Button btnSkull = altarPanel.addHotspot(54.2, 56.6, 3.1, 7.3);
+    private final Button btnMirror = templePanel.addHotspot(73.5, 67.1, 14.6, 32.9);
+    private final Button btnCandle = altarPanel.addHotspot(66.9, 53.1, 9.6, 22.2);
 
     public GuiView() {
         btnBack.setPrefSize(56, 32);

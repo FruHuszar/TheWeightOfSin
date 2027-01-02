@@ -29,8 +29,8 @@ The puzzles can be completed in any order.
 
 | View | How to get there | Puzzles and objects |
 |------|------------------|---------------------|
-| Temple | Starting view | Altar (leads to the close-up) |
-| Temple close-up | Click the altar | Scales, skull, mirror and jewellery box, candles, donation box, door to the priest's room |
+| Temple | Starting view | Altar (leads to the close-up), mirror and jewellery box |
+| Temple close-up | Click the altar | Scales, skull, candles, donation box, door to the priest's room |
 | Priest's room | Click the door in the close-up | Painting, bookshelf, birdcage, desk |
 
 ## Inventory
@@ -163,7 +163,6 @@ The player must donate each coin individually.
 - A counter above the donation box shows how many out of the 7 has been donated.
 - Each donated coin is removed from the inventory.
 - Once all seven coins have been donated, the final seal breaks.
-- The exit door unlocks, allowing the player to escape.
 
 The player defeats Greed by demonstrating Generosity.
 
